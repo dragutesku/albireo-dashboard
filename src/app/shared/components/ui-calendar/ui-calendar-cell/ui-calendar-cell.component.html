@@ -1,0 +1,36 @@
+<!-- Day Cell  -->
+<div
+  class="cell flex flex-col h-15 border-gray-300 border-r border-b py-1 px-1 z-0"
+  [ngClass]="{'bg-gray-100 text-gray-400 pointer-events-none' : monthData.month !== monthInView}"
+  (click)="handleAddEventDialog($event)"
+>
+  <div
+    class="flex-none self-end w-auto px-1 py-0.4 rounded-full font-semibold text-sm mb-1"
+    [ngClass]="{'active bg-primary-emerald-500 text-white font-normal' : isCurrentDay && isCurrentMonth}"
+  >
+    {{ monthData.month === monthInView && monthData.monthDay === 1 ? monthName : '' }}
+    <span>
+      {{ monthData.monthDay }}
+    </span>
+  </div>
+
+  <!-- Events -->
+  <div class="flex flex-col gap-[2px] z-10">
+    <ng-container *ngFor="let event of eventsOfDay; let i = index">
+      <div
+        *ngIf="i <= 2"
+        class="bg-secondary-sky-500 text-gray-300 text-sm leading-[12px] py-[2px] px-[2px] rounded line-clamp-1"
+        (click)="handleViewEventDialog($event, event)"
+      >
+        {{event.eventTitle}}
+      </div>
+    </ng-container>
+
+    <button
+      class="py-[2px] px-[2px] text-left text-sm font-bold leading-[12px]"
+      *ngIf="eventsOfDay!.length >= 3"
+    >
+      plus {{eventsOfDay!.slice(2).length}} events
+    </button>
+  </div>
+</div>

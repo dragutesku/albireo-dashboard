@@ -1,0 +1,9 @@
+  <!-- Calendar Cell -->
+  <div class="calendar__cells grid grid-cols-7 grid-rows-6 border-gray-300 border-t border-l">
+    <div *ngFor="let monthDay of currentMonth" class="">
+      <app-ui-calendar-cell
+        [monthData]="monthDay"
+        [monthInView]="month"
+      ></app-ui-calendar-cell>
+    </div>
+  </div>

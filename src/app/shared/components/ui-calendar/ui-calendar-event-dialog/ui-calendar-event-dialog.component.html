@@ -1,0 +1,41 @@
+<div class="w-modal">
+  <h2 mat-dialog-title>{{description}}</h2>
+
+  <mat-dialog-content>
+    <form class="flex flex-col" [formGroup]="form">
+      <mat-form-field>
+        <input matInput placeholder="Add a title" formControlName="eventTitle">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Enter a date range</mat-label>
+        <mat-date-range-input formGroupName="eventPeriod" [rangePicker]="picker">
+          <input matStartDate formControlName="eventStartDate" placeholder="Start date">
+          <input matEndDate formControlName="eventEndDate" placeholder="End date">
+        </mat-date-range-input>
+        <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <textarea matInput formControlName="eventDescription" placeholder="Add a description"></textarea>
+      </mat-form-field>
+
+      <mat-form-field class="w-modal-select">
+        <mat-label>Show as</mat-label>
+        <mat-select formControlName="eventStatus">
+          <mat-option *ngFor="let status of eventStatus" [value]="status.value">
+            {{status.viewValue}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <div class="flex justify-between w-full">
+      <button mat-button color="warn" (click)="close()">Close</button>
+      <button mat-raised-button color="primary" (click)="save()">Save</button>
+    </div>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,22 @@
+<div class="w-modal">
+  <header class="flex justify-end items-center gap-2 px-2 pt-2 pb-0">
+    <button mat-dialog-close class="flex w-3">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>    
+    </button>
+  </header>
+
+  <mat-dialog-content>
+    <h2 style="margin-bottom: 8px;" class="text-lg m-0">
+      {{data.eventTitle}}
+    </h2>
+    <small>
+      {{data.eventStatus}}
+    </small>
+
+    <p class="mt-2">
+      {{data.eventDescription}}
+    </p>
+  </mat-dialog-content>
+</div>

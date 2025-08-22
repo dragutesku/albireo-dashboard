@@ -1,0 +1,28 @@
+<ul nz-menu nzMode="inline" nzTheme="dark" [nzInlineCollapsed]="isCollapsed">
+  <li nz-menu-item>
+    <nz-icon nzType="mail" />
+    <a routerLink="/dashboard" routerLinkActive="active">
+      Home
+    </a>
+  </li>
+  <li nz-submenu nzTitle="Recipes" nzIcon="appstore">
+    <ul>
+      <li nz-menu-item>
+        <a routerLink="recipes/all" routerLinkActive="active">
+          All
+        </a>
+      </li>
+      <li nz-menu-item>
+        <a routerLink="/recipes/new" routerLinkActive="active">
+          New recipe
+        </a>
+      </li>
+    </ul>
+  </li>
+  <li nz-submenu nzTitle="Meal Plan" nzIcon="setting">
+    <ul>
+      <li nz-menu-item routerLink="/timesheet">Plan</li>
+      <li nz-menu-item>New Plan</li>
+    </ul>
+  </li>
+</ul>

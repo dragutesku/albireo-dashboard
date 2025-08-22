@@ -1,0 +1,79 @@
+@if (recipesService.error()) {
+  <app-ui-error-message 
+    [message]="recipesService.error() ?? 'Sorry there has been an error'" 
+  />
+}
+
+@if (!recipesService.error() && recipesService.recipes() && recipesService.recipes().length === 0) {
+    <nz-empty></nz-empty>
+} @else if (recipesService.recipes()) {
+    <div nz-row [nzGutter]="{ xs: 8, sm: 16, md: 24, lg: 32 }">
+      @for (recipe of recipesService.recipes(); track recipe.id) {
+        <div nz-col class="gutter-row mb-4" [nzSpan]="6">
+          <div class="inner-box">
+            <nz-card
+              [nzLoading]="recipesService.loading()"
+              nzHoverable 
+              [nzCover]="coverTemplate"
+              nzSize="small"
+              (click)="navigateToRecipe(recipe.id)"
+              [nzActions]="[deleteAction]"
+            >
+              <nz-card-meta 
+                [nzTitle]="recipe.title"  
+              >
+              </nz-card-meta>
+                <p class="mt-2.5 text-gray-600 line-clamp-2 min-h-[3rem] leading-6">
+                  {{ recipe.description }}
+                </p>
+            </nz-card>
+            <ng-template #deleteAction>
+              <button 
+                nz-button 
+                nzType="text" 
+                nzDanger
+                nz-popconfirm
+                nzPopconfirmTitle="Are you sure you want to delete this recipe?"
+                nzPopconfirmPlacement="top"
+                (nzOnConfirm)="deleteRecipe(recipe.id)"
+                (click)="$event.stopPropagation()"
+              >
+                <nz-icon nzType="delete" nzTheme="outline"></nz-icon>
+              </button>
+            </ng-template>
+            <ng-template #coverTemplate>
+              <div 
+                class="bg-cover bg-center bg-no-repeat h-64 relative rounded-t-lg overflow-hidden" 
+                style="background-image: url('https://os.alipayobjects.com/rmsportal/QBnOOoLaAfKPirc.png')"
+              >
+                <div class="absolute bottom-2 left-2 right-2 bg-black bg-opacity-70 text-white p-3 
+                     rounded-lg backdrop-blur-sm">
+                  <div class="flex flex-col gap-1 text-sm">
+                    <span class="flex items-center w-full">
+                      <i class="anticon anticon-clock-circle mr-1"></i>
+                      Prep: {{ recipe.prepTime || 0 }} min
+                    </span>
+                    <span class="flex items-center w-full">
+                      <i class="anticon anticon-fire mr-1"></i>
+                      Cook: {{ recipe.cookTime || 0 }} min
+                    </span>
+                  </div>
+                </div>
+                </div>
+            </ng-template>
+            <ng-template #actionSetting>
+              <nz-icon nzType="setting" />
+            </ng-template>
+            <ng-template #actionEdit>
+              <nz-icon nzType="edit" />
+            </ng-template>
+            <ng-template #actionEllipsis>
+              <nz-icon nzType="ellipsis" />
+            </ng-template>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- <p>Total recipes: {{ recipesService.recipeCount() }}</p> -->
+}

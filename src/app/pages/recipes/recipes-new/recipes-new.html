@@ -1,0 +1,279 @@
+<div class="flex justify-center w-full">
+  <form 
+    nz-form
+    [nzLayout]="'vertical'"
+    [formGroup]="recipeForm" 
+    (ngSubmit)="submitForm()"
+    class="w-full max-w-lg"
+  >
+    <!-- Recipe Title -->
+    <nz-form-item>
+      <nz-form-label class="font-bold">Recipe Name</nz-form-label>
+      <nz-form-control
+        nzHasFeedback
+        [nzValidateStatus]="recipeForm.get('title')?.invalid && recipeForm.get('title')?.touched ? 'error' : ''"
+        nzErrorTip="Recipe name is required and must be at least 3 characters"
+      >
+        <nz-input-group nzPrefixIcon="smile">
+          <input
+            nz-input
+            formControlName="title"
+            placeholder="Enter recipe name"
+            required
+          />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Recipe Description -->
+    <nz-form-item>
+      <nz-form-label class="font-bold">Recipe Description</nz-form-label>
+      <nz-form-control
+        nzHasFeedback
+        [nzValidateStatus]="recipeForm.get('description')?.invalid && recipeForm.get('description')?.touched ? 'error' : ''"
+        nzErrorTip="Description is required (10-250 characters)"
+      >
+        <nz-input-group nzPrefixIcon="info-circle">
+          <input
+            nz-input
+            formControlName="description"
+            placeholder="Enter recipe description"
+            required
+          />
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Prep Time and Cook Time -->
+    <div class="flex space-x-4">
+      <nz-form-item class="flex-1">
+        <nz-form-label class="font-bold">Prep Time (minutes)</nz-form-label>
+        <nz-form-control
+          nzHasFeedback
+          [nzValidateStatus]="recipeForm.get('prepTime')?.invalid && recipeForm.get('prepTime')?.touched ? 'error' : ''"
+          nzErrorTip="Prep time must be 0 or greater"
+        >
+          <nz-input-number
+            formControlName="prepTime"
+            [nzMin]="0"
+            [nzStep]="5"
+            nzPlaceHolder="0"
+            class="w-full"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item class="flex-1">
+        <nz-form-label class="font-bold">Cook Time (minutes)</nz-form-label>
+        <nz-form-control
+          nzHasFeedback
+          [nzValidateStatus]="recipeForm.get('cookTime')?.invalid && recipeForm.get('cookTime')?.touched ? 'error' : ''"
+          nzErrorTip="Cook time must be 0 or greater"
+        >
+          <nz-input-number
+            formControlName="cookTime"
+            [nzMin]="0"
+            [nzStep]="5"
+            nzPlaceHolder="0"
+            class="w-full"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    
+    <div class="flex flex-col space-y-4">
+      <!-- Ingredients Section -->
+      <div class="flex flex-col space-y-2">
+        <button 
+          nz-button 
+          nzType="dashed"
+          type="button"
+          (click)="openIngredientModal()"
+        >
+          <nz-icon nzType="plus-circle" nzTheme="outline" />
+          Add ingredient
+        </button>
+        
+        <!-- Selected Ingredients Display -->
+        @if (ingredients.length > 0) {
+          <nz-form-item class="flex flex-col">
+            <nz-form-label class="w-full mb-2 text-gray-800 font-bold">
+              Selected Ingredients
+            </nz-form-label>
+            <div class="flex flex-col space-y-1 w-full">
+              @for(ingredient of ingredients.controls; track $index) {
+                <div class="flex items-center justify-between px-2 py-1 bg-gray-100 rounded text-sm border border-gray-200 w-full">
+                  <div class="flex items-center space-x-2 min-w-0 flex-shrink">
+                    <span class="text-gray-700">
+                      {{ ingredient.get('item')?.value }}
+                    </span>
+                    @if(ingredient.get('itemPartName')?.value) {
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200">
+                        {{ ingredient.get('itemPartName')?.value }}
+                      </span>
+                    } @else {
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-300">
+                        Whole
+                      </span>
+                    }
+                  </div>
+                  <div class="flex items-center space-x-1">
+                    <nz-input-number 
+                      [formControl]="$any(ingredient.get('quantity'))"
+                      [nzMin]="0"
+                      [nzStep]="0.1"
+                      [nzSize]="'small'"
+                      class="w-16"
+                      nzPlaceHolder="0"
+                    ></nz-input-number>
+                    <nz-select 
+                      [formControl]="$any(ingredient.get('unit'))"
+                      [nzSize]="'small'"
+                      class="w-16"
+                    >
+                      <nz-option nzValue="grams" nzLabel="g"></nz-option>
+                      <nz-option nzValue="kilograms" nzLabel="kg"></nz-option>
+                      <nz-option nzValue="milliliters" nzLabel="ml"></nz-option>
+                      <nz-option nzValue="liters" nzLabel="L"></nz-option>
+                      <nz-option nzValue="cups" nzLabel="cups"></nz-option>
+                      <nz-option nzValue="tablespoons" nzLabel="tbsp"></nz-option>
+                      <nz-option nzValue="teaspoons" nzLabel="tsp"></nz-option>
+                      <nz-option nzValue="pieces" nzLabel="pcs"></nz-option>
+                    </nz-select>
+                    <button 
+                      nz-button 
+                      nzType="text" 
+                      nzSize="small"
+                      (click)="ingredients.removeAt($index)"
+                      class="text-gray-400 hover:text-red-500 p-0 min-w-0"
+                    >
+                      <nz-icon nzType="close" nzSize="12px" />
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </nz-form-item>
+        }
+      </div>
+
+      <!-- Instructions Section -->
+      <div class="flex flex-col space-y-2">
+        <button 
+          nz-button 
+          nzType="dashed"
+          type="button"
+          (click)="addInstruction()"
+        >
+          <nz-icon nzType="plus-circle" nzTheme="outline" />
+          Add instruction
+        </button>
+        
+        <!-- Recipe Instructions -->
+        @if (instructions.length > 0) {
+          <nz-form-item class="flex flex-col">
+            <nz-form-label class="w-full mb-2 text-gray-800 font-bold">
+              Instructions
+            </nz-form-label>
+            <div class="flex flex-col space-y-2 w-full">
+              @for(instruction of instructions.controls; track $index) {
+                <div class="flex items-start space-x-2">
+                  <span class="inline-flex items-center justify-center w-6 h-6 bg-blue-500 text-white text-xs font-medium rounded-full mt-1 flex-shrink-0">
+                    {{ $index + 1 }}
+                  </span>
+                  <div class="flex-1">
+                    <textarea 
+                      nz-input
+                      [formControl]="$any(instruction.get('text'))"
+                      [rows]="3"
+                      placeholder="Enter instruction step..."
+                      class="w-full resize-none"
+                    ></textarea>
+                  </div>
+                  <button 
+                    nz-button 
+                    nzType="text" 
+                    nzSize="small"
+                    (click)="removeInstruction($index)"
+                    class="text-gray-400 hover:text-red-500 p-0 min-w-0 mt-1"
+                  >
+                    <nz-icon nzType="close" nzSize="12px" />
+                  </button>
+                </div>
+              }
+            </div>
+          </nz-form-item>
+        }
+      </div>
+    </div>
+
+    <div class="flex justify-center mt-6">
+      <button 
+        nz-button 
+        nzType="primary" 
+        nzSize="large"
+        type="submit"
+        class="px-8"
+      >
+        Create Recipe
+      </button>
+    </div>
+  </form>
+
+
+  <nz-modal 
+    [(nzVisible)]="isVisible" 
+    nzTitle="Add Ingredient" 
+    [nzBodyStyle]="{ 'max-height': '400px', 'overflow-y': 'auto', 'padding': '16px' }"
+  >
+    <div *nzModalContent>
+      @if(foodIngredientsService.foodIngredients()) {
+        <div class="space-y-2">
+          @for(ingredient of foodIngredientsService.foodIngredients()?.content; track ingredient.id) {
+            @if (!showParts()) {
+              <div 
+                class="flex flex-wrap align-center w-full px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer !text-sm"
+                (click)="handleIngredientParts(ingredient)">
+                <p class="flex w-full font-medium text-gray-700 !text-sm">
+                  {{ ingredient.foodName }}
+                </p>
+                @if(ingredient.foodScientificName) {
+                  <p class="flex w-full text-gray-500 !text-xs">
+                    {{ ingredient.foodScientificName }}
+                  </p>
+                }
+              </div>
+            } @else {
+              @for(part of foodIngredientsService.foodParts(); track part.id) {
+                <div class="flex items-center justify-between px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 !text-sm">
+                  <span class="text-gray-700 !text-sm">{{ part.partName }}</span>
+                  <button 
+                    nz-button
+                    nzType="primary"
+                    nzSize="small"
+                    (click)="selectIngredient(ingredient, part)">
+                    Select
+                  </button>
+                </div>
+              }
+            }
+          }
+        </div>
+      } @else {
+        <nz-empty></nz-empty>
+      }
+    </div>
+    <div *nzModalFooter class="flex flex-col items-start">
+      <nz-pagination
+        [nzPageIndex]="foodIngredientsService.foodIngredients()?.pageable?.pageNumber ?? 0" 
+        [nzTotal]="foodIngredientsService.foodIngredients()?.totalElements ?? 0"
+        (nzPageIndexChange)="handlePageChange($event)"
+      ></nz-pagination>
+      <div class="flex w-full items-start mt-2 justify-between">
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        <button nz-button nzType="default" (click)="handleOk()">Submit</button>
+      </div>
+    </div>
+
+  </nz-modal>
+</div>

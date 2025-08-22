@@ -1,0 +1,56 @@
+<div class="calendar">
+  <header class="flex gap-2 items-center mb-2">
+    <!-- Month selector -->
+    <div class="flex items-center gap-2">
+      <button (click)="decrement({ month: true, year: false })">
+        <svg class="flex h-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <span class="w-12 text-center text-lg font-bold ">
+        {{months[currentMonth - 1]}}
+      </span>
+      <button (click)="increment({ month: true, year: false })">
+        <svg class="flex h-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+    <!-- Year Selector -->
+    <div class="flex items-center gap-2">
+      <button (click)="decrement({ month: false, year: true })">
+        <svg class="flex h-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <div class="text-lg font-bold">
+        {{ currentYear }}
+      </div>
+      <button (click)="increment({ month: false, year: true })">
+        <svg class="flex h-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Calendar Day -->
+  <div>
+    <header class="grid grid-cols-7 gap-1">
+      <span
+        class="justify-self-end font-bold py-1 px-1"
+        *ngFor="let day of days"
+        [ngClass]="{'text-gray-500' : !day.localeCompare(days[5]) || !day.localeCompare(days[6])}"
+      >
+        {{day}}
+      </span>
+    </header>
+    <app-ui-calendar-month
+      [year]="currentYear"
+      [month]="currentMonth"
+      [monthData]="calendarData"
+    ></app-ui-calendar-month>
+  </div>
+</div>
+
+<mat-slide-toggle>Toggle me</mat-slide-toggle>

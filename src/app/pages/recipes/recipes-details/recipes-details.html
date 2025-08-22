@@ -1,0 +1,75 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  @if (recipesService.recipeById()) {
+    <!-- Recipe Header -->
+    <nz-card class="mb-8 shadow-lg">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">
+          {{ recipesService.recipeById()?.title }}
+        </h1>
+        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+          {{ recipesService.recipeById()?.description }}
+        </p>
+        <div class="flex justify-center space-x-8 text-center mb-4">
+          <div class="bg-blue-50 rounded-lg p-4 min-w-[120px]">
+            <nz-icon nzType="clock-circle" nzTheme="outline" class="text-blue-500 text-xl mb-2"></nz-icon>
+            <div class="text-sm text-gray-500 uppercase tracking-wide">Prep Time</div>
+            <div class="text-xl font-semibold text-blue-600">{{ recipesService.recipeById()?.prepTime }}</div>
+          </div>
+          <div class="bg-orange-50 rounded-lg p-4 min-w-[120px]">
+            <nz-icon nzType="fire" nzTheme="outline" class="text-orange-500 text-xl mb-2"></nz-icon>
+            <div class="text-sm text-gray-500 uppercase tracking-wide">Cook Time</div>
+            <div class="text-xl font-semibold text-orange-600">{{ recipesService.recipeById()?.cookTime }}</div>
+          </div>
+        </div>
+
+        <!-- Ingredients Section - Inline -->
+        <div class="border-t pt-6">
+          <h3 class="text-lg font-semibold text-gray-700 mb-4 flex items-center">
+            <nz-icon nzType="shopping" nzTheme="outline" class="text-green-500 mr-2"></nz-icon>
+            Ingredients
+          </h3>
+          <div class="max-w-3xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-2">
+              @for (ingredient of recipesService.recipeById()?.ingredients; track ingredient.ingredientOrder) {
+                <span class="inline-flex items-center px-2 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border border-green-200 hover:from-green-200 hover:to-emerald-200 transition-colors">
+                  <span class="font-semibold">{{ ingredient.item }}</span>
+                  <span class="ml-1.5 text-xs bg-green-200 text-green-700 px-1.5 py-0.5 rounded-full">
+                    {{ ingredient.quantity }} {{ ingredient.unit }}
+                  </span>
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </nz-card>
+
+    <!-- Instructions Section -->
+    <nz-card class="shadow-md">
+      <h3 class="text-lg font-semibold text-gray-700 mb-4 flex items-center">
+        <nz-icon nzType="ordered-list" nzTheme="outline" class="text-purple-500 mr-2"></nz-icon>
+        Instructions
+      </h3>
+      <div class="space-y-2">
+        @for(instruction of recipesService.recipeById()?.instructions; track instruction.step) {
+          <div class="flex items-start space-x-3 py-2 px-3 hover:bg-gray-50 rounded-md transition-colors">
+            <div class="flex-shrink-0 mt-1">
+              <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center font-bold">
+                {{ instruction.step }}
+              </div>
+            </div>
+            <div class="flex-grow">
+              <p class="text-gray-700 text-base leading-relaxed">{{ instruction.text }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </nz-card>
+  }
+  @else {
+    <nz-card class="text-center shadow-lg">
+      <nz-spin nzSize="large" class="my-12"></nz-spin>
+      <p class="text-gray-500 mt-4">Loading recipe details...</p>
+    </nz-card>
+  }
+</div>
